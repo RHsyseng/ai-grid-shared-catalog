@@ -1,0 +1,51 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 6e7ef6315154744a23af9522790c6b8efa893cc6ec665e6e60cd58fe24dc9bdc
+    ai-grid/create-request-token-sha256: aa2b411cbaffde848227291ffce4b7ecf53a467c5d61a13f798c74b805163d3a
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/display-name: acme-free-sub
+  name: acme-free-sub-frn3rf
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: facebook-opt-125m-cpu
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1m
+  - name: gemma-4-e4b-it
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1m
+  organization:
+    id: 9620bca5-16a2-4bc5-960f-2df372c86713
+  owner:
+    groups:
+    - name: 9620bca5-16a2-4bc5-960f-2df372c86713/ai-grid-users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: acme-free-sub
+  labels:
+    ai-grid/subscription: acme-free-sub-frn3rf
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: acme-free-sub-frn3rf-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: facebook-opt-125m-cpu
+    namespace: models-as-a-service
+  - name: gemma-4-e4b-it
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 9620bca5-16a2-4bc5-960f-2df372c86713/ai-grid-users
+    users: []
