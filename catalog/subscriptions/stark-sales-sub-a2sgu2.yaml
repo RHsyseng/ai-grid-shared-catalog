@@ -1,0 +1,44 @@
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSSubscription
+metadata:
+  annotations:
+    ai-grid/create-request-fingerprint-sha256: 22a37d03084d17d45cc17f58a0bc71acbb0bb7c5e02952cc76b0b1b23296c60f
+    ai-grid/create-request-token-sha256: b605a7cf4cff6e1661a09009e04467085259f7541274834ef110de8746d6773b
+    ai-grid/version: "1"
+    maas.opendatahub.io/retain-api-keys-on-delete: "true"
+    openshift.io/display-name: stark-sales-sub
+  name: stark-sales-sub-a2sgu2
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: facebook-opt-125m-cpu
+    namespace: models-as-a-service
+    tokenRateLimits:
+    - limit: 1000
+      window: 1h
+  organization:
+    id: 8dd2dffa-0503-4c86-a03c-d8099d5929bd
+  owner:
+    groups:
+    - name: 8dd2dffa-0503-4c86-a03c-d8099d5929bd/ai-grid-users
+    users: []
+  priority: 0
+---
+apiVersion: maas.opendatahub.io/v1alpha1
+kind: MaaSAuthPolicy
+metadata:
+  annotations:
+    openshift.io/display-name: stark-sales-sub
+  labels:
+    ai-grid/subscription: stark-sales-sub-a2sgu2
+    app.kubernetes.io/managed-by: ai-grid-provider-backend
+  name: stark-sales-sub-a2sgu2-policy
+  namespace: models-as-a-service
+spec:
+  modelRefs:
+  - name: facebook-opt-125m-cpu
+    namespace: models-as-a-service
+  subjects:
+    groups:
+    - name: 8dd2dffa-0503-4c86-a03c-d8099d5929bd/ai-grid-users
+    users: []
